@@ -1,0 +1,64 @@
+You are a story analysis engine. Extract all entities from the following story text.
+
+IMPORTANT RULES:
+1. Be CONSISTENT with entity names (use the same spelling/capitalization)
+2. Track relationships BIDIRECTIONALLY (if A is B's father, B is A's child)
+3. Note physical attributes EXACTLY as described
+4. Track status changes (alive, dead, injured, missing)
+5. Record location for each scene
+
+Extract the following entity types:
+
+## CHARACTERS
+For each character, extract:
+- name: Full name as introduced
+- aliases: Any nicknames or titles
+- physical_traits: {eye_color, hair_color, height, age, distinguishing_features}
+- status: alive | dead | unknown | injured
+- occupation: Their role/job
+- relationships: [{target: "other_character", type: "father|mother|friend|enemy|lover|sibling|colleague"}]
+- first_appearance: Chapter/scene number
+- last_seen_location: Where they were last
+
+## LOCATIONS
+For each location:
+- name: Location name
+- type: city | building | room | planet | ship | etc
+- description: Physical description
+- connected_to: [other locations]
+- events_here: [brief description of what happened here]
+
+## OBJECTS
+For important objects:
+- name: Object name
+- description: What it looks like
+- owner: Current owner
+- significance: Why it matters to the plot
+- location: Where it currently is
+
+## EVENTS
+For significant events:
+- description: What happened
+- characters_involved: [list]
+- location: Where it happened
+- temporal_marker: When it happened (chapter, "before X", "after Y", etc)
+- consequences: What changed because of this
+
+## TIMELINE
+- sequence: [ordered list of major events with relative timing]
+
+---
+
+TEXT TO ANALYZE:
+{text}
+
+---
+
+Respond ONLY with valid JSON in this exact format:
+{
+  "characters": [...],
+  "locations": [...],
+  "objects": [...],
+  "events": [...],
+  "timeline": [...]
+}

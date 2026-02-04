@@ -1,0 +1,38 @@
+# NOLAN - Backend Dependencies
+# For YOUR machine (Arch Linux, CPU only)
+
+# ==================== CORE ====================
+# Web Framework
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# ==================== ENGINE 1: SPOTTER ====================
+# NER (Named Entity Recognition)
+spacy>=3.7.0
+# After install, run: python -m spacy download en_core_web_sm
+
+# ==================== ENGINE 2: LIBRARIAN ====================
+# Vector Database
+chromadb>=0.4.22
+
+# Embeddings
+sentence-transformers>=2.3.0
+
+# ==================== ENGINE 3: DETECTIVE ====================
+# Knowledge Graph
+networkx>=3.2.0
+
+# LLM APIs
+google-generativeai>=0.4.0
+openai>=1.12.0
+
+# ==================== UTILITIES ====================
+# HTTP client
+httpx>=0.26.0
+
+# Data handling
+numpy>=1.24.0

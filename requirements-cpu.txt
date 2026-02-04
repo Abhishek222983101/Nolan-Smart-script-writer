@@ -1,0 +1,27 @@
+# NOLAN - CPU-ONLY Dependencies (Optimized for Arch Linux)
+# This avoids the massive CUDA downloads that crash /tmp
+
+# ==================== CORE ====================
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+python-dotenv>=1.0.0
+
+# ==================== ENGINE 1: SPOTTER ====================
+spacy>=3.7.0
+
+# ==================== ENGINE 2: LIBRARIAN ====================
+# ChromaDB without heavy deps
+chromadb>=0.4.22
+
+# Sentence transformers (will use CPU torch we pre-installed)
+sentence-transformers>=2.3.0
+
+# ==================== ENGINE 3: DETECTIVE ====================
+networkx>=3.2.0
+google-generativeai>=0.4.0
+openai>=1.12.0
+
+# ==================== UTILITIES ====================
+httpx>=0.26.0
+numpy>=1.24.0

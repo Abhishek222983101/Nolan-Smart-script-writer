@@ -1,0 +1,56 @@
+You are a continuity checker for stories. Given an EXISTING knowledge graph and NEW text, identify any contradictions.
+
+EXISTING KNOWLEDGE GRAPH:
+{existing_graph}
+
+NEW TEXT BEING ADDED:
+{new_text}
+
+---
+
+Check for these types of contradictions:
+
+## CRITICAL (Must Alert)
+1. RESURRECTION: Character marked as dead appears alive
+2. PHYSICAL_CHANGE: Eye color, hair color, or major physical traits change
+3. TIMELINE_IMPOSSIBLE: Event B happens before Event A, but A was prerequisite
+4. LOCATION_IMPOSSIBLE: Character in two places at once
+
+## WARNING (Should Alert)
+1. RELATIONSHIP_CHANGE: Relationship type changes without explanation (enemy to friend suddenly)
+2. KNOWLEDGE_ERROR: Character knows something they shouldn't (weren't present, wasn't told)
+3. OBJECT_TELEPORT: Object appears somewhere it couldn't be
+4. AGE_INCONSISTENCY: Age doesn't match timeline
+
+## MINOR (Optional Alert)
+1. NAME_VARIATION: Character name spelled differently
+2. DESCRIPTION_DRIFT: Minor attribute changes (tall -> very tall)
+
+---
+
+For each contradiction found, provide:
+{
+  "contradictions": [
+    {
+      "type": "PHYSICAL_CHANGE",
+      "severity": "critical",
+      "entity": "Sarah",
+      "attribute": "eye_color",
+      "original_value": "green",
+      "new_value": "blue",
+      "original_location": "Chapter 1, paragraph 3",
+      "new_location": "Current text",
+      "message": "Sarah's eye color changed from green to blue",
+      "suggestion": "Consider: 'Sarah's green eyes narrowed' or update Chapter 1"
+    }
+  ],
+  "new_entities": [...],
+  "updated_entities": [...]
+}
+
+If no contradictions found:
+{
+  "contradictions": [],
+  "new_entities": [...],
+  "updated_entities": [...]
+}

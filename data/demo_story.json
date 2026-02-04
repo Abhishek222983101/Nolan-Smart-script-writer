@@ -1,0 +1,208 @@
+{
+  "title": "The Last Signal",
+  "genre": "Science Fiction",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Discovery",
+      "content": "Captain Elena Vasquez stood on the bridge of the starship Horizon, her piercing green eyes fixed on the viewport. At forty-two, she had commanded vessels for fifteen years, but nothing had prepared her for this.\n\n\"Captain, the signal is definitely artificial,\" said Dr. Marcus Chen, the ship's chief scientist. The young physicist adjusted his wire-rimmed glasses, his dark hair disheveled from another sleepless night in the lab.\n\nElena turned to face him. \"Origin?\"\n\n\"Kepler-442b. The signal has been repeating for approximately two thousand years.\" Marcus pulled up a holographic display. \"It's a mathematical sequence. Prime numbers.\"\n\nFirst Officer James Okonkwo, a tall Nigerian man with a commanding presence, stepped forward. \"Could be a trap. The Syndicate has been known to use false signals.\"\n\n\"The Syndicate doesn't have technology that can broadcast for two millennia,\" Elena replied. She made her decision. \"Set course for Kepler-442b. Maximum velocity.\"\n\nThe Horizon hummed as its quantum drives engaged, carrying its crew of forty-seven souls toward the unknown."
+    },
+    {
+      "number": 2,
+      "title": "The Approach",
+      "content": "Three weeks into the journey, tensions were rising. Elena found Marcus in the observation deck, staring at the stars.\n\n\"You should sleep, Doctor,\" she said, sitting beside him.\n\nMarcus shook his head. \"I keep thinking about what we might find. First contact, Captain. The implications are staggering.\"\n\nElena studied his face. Behind those glasses, his brown eyes held a mix of excitement and fear. \"Whatever we find, we face it together.\"\n\nJames's voice crackled over the comm. \"Captain to the bridge. We're picking up something strange.\"\n\nThey rushed to the bridge. The main screen showed their destination: a blue-green world orbiting a dim red star. But something else was there.\n\n\"It's a structure,\" James said. \"Artificial. Orbiting the planet.\"\n\nElena felt her heart race. \"How big?\"\n\n\"Three kilometers across. Captain... it's responding to our presence. The signal just changed.\"\n\nOn the screen, lights began to flicker across the massive alien structure, awakening after millennia of silence."
+    },
+    {
+      "number": 3,
+      "title": "The Message",
+      "content": "Dr. Sarah Webb, the ship's linguist, had been working nonstop for forty-eight hours. The red-haired woman in her late thirties had bags under her blue eyes, but excitement kept her going.\n\n\"I've cracked part of it,\" she announced in the conference room. Elena, Marcus, and James gathered around.\n\n\"The structure is a library,\" Sarah continued. \"Or more precisely, a warning. The civilization that built it called themselves the Architects. They left this message before they... disappeared.\"\n\n\"Disappeared?\" James leaned forward.\n\nSarah pulled up her translation. \"They speak of a threat. Something that consumes civilizations once they reach a certain technological level. The Architects built this station to warn others.\"\n\nMarcus went pale. \"A great filter. The theory was right.\"\n\nElena stood. \"Does it say what this threat is?\"\n\n\"That's what I'm still working on. But Captain...\" Sarah hesitated. \"Part of the message is specifically for us. It detected our quantum drive signature. It says we've already been noticed.\"\n\nThe room fell silent. Outside the viewport, the ancient station pulsed with light, its warning finally delivered after two thousand years of patient waiting."
+    },
+    {
+      "number": 4,
+      "title": "The Choice",
+      "content": "Elena stood alone in her quarters, staring at the photo of her daughter back on Earth. Maria was only twelve. Would she ever see her again?\n\nA chime at the door. \"Enter.\"\n\nJames stepped in. \"The crew is worried. Word has spread about Sarah's translation.\"\n\n\"I know.\" Elena turned to face him. \"What would you do, James?\"\n\nHe was quiet for a moment. \"My grandmother used to say: 'The lion does not run from shadows.' We came here for answers. We should see it through.\"\n\nElena nodded slowly. \"Prepare an away team. You, me, Marcus, and Sarah. We board the station tomorrow.\"\n\n\"And if this threat is real?\"\n\n\"Then we warn Earth. Whatever happens to us, the message gets home.\"\n\nAs James left, Elena looked back at the photo. Green eyes, just like hers. Maria had her mother's determination too. She would understand.\n\nThe next morning, the shuttle departed for the alien structure, carrying four humans toward a truth that had waited patiently for them across the vast emptiness of space."
+    },
+    {
+      "number": 5,
+      "title": "Inside the Archive",
+      "content": "ERROR_CHAPTER: This chapter contains intentional continuity errors for demo purposes.\n\nThe shuttle docked with surprising ease, as if the station had been designed for vessels like theirs. Elena led the team through corridors of flowing alien architecture, her blue eyes scanning for threats.\n\nMarcus recorded everything with his scanner. \"The technology here is beyond anything we've imagined. Quantum computing, artificial gravity, materials we can't even identify.\"\n\nSarah touched a wall, and it responded with light. \"It's interactive. The station is trying to communicate.\"\n\nSymbols flowed across the surface. Sarah's translator struggled to keep up.\n\n\"It's showing us their history,\" she whispered. \"The Architects spread across a thousand worlds. They were peaceful, curious, much like us. Then they detected something at the edge of their space. Something hungry.\"\n\nJames kept his hand on his sidearm. \"What happened to them?\"\n\n\"They fought. For three hundred years, they fought. But the enemy was relentless. In the end, they built stations like this one across the galaxy, hoping someone would find their warning in time.\"\n\nElena stepped forward. \"In time for what?\"\n\nThe wall flickered. A new image appeared: a star map. Earth was marked. And something was moving toward it.\n\nDr. Chen removed his glasses, cleaning them nervously. \"How long do we have?\"\n\nSarah's face was grim. \"According to this... we're already out of time. They detected our first radio transmissions. They've been traveling toward us for over a century.\"\n\nNote: This chapter deliberately changes Elena's eye color from green to blue to test the continuity detection system."
+    }
+  ],
+  "extracted_entities": {
+    "characters": [
+      {
+        "name": "Elena Vasquez",
+        "aliases": ["Captain", "Captain Vasquez"],
+        "physical_traits": {
+          "eye_color": "green",
+          "age": 42,
+          "distinguishing_features": ["piercing gaze", "commanding presence"]
+        },
+        "status": "alive",
+        "occupation": "Captain of the Horizon",
+        "relationships": [
+          {"target": "Maria Vasquez", "type": "mother"},
+          {"target": "James Okonkwo", "type": "colleague"},
+          {"target": "Marcus Chen", "type": "colleague"}
+        ],
+        "first_appearance": "Chapter 1",
+        "last_seen_location": "Archive Station"
+      },
+      {
+        "name": "Marcus Chen",
+        "aliases": ["Dr. Chen", "Doctor"],
+        "physical_traits": {
+          "eye_color": "brown",
+          "hair_color": "dark",
+          "distinguishing_features": ["wire-rimmed glasses", "disheveled hair"]
+        },
+        "status": "alive",
+        "occupation": "Chief Scientist",
+        "relationships": [
+          {"target": "Elena Vasquez", "type": "colleague"}
+        ],
+        "first_appearance": "Chapter 1",
+        "last_seen_location": "Archive Station"
+      },
+      {
+        "name": "James Okonkwo",
+        "aliases": ["First Officer"],
+        "physical_traits": {
+          "ethnicity": "Nigerian",
+          "height": "tall",
+          "distinguishing_features": ["commanding presence"]
+        },
+        "status": "alive",
+        "occupation": "First Officer",
+        "relationships": [
+          {"target": "Elena Vasquez", "type": "colleague"}
+        ],
+        "first_appearance": "Chapter 1",
+        "last_seen_location": "Archive Station"
+      },
+      {
+        "name": "Sarah Webb",
+        "aliases": ["Dr. Webb"],
+        "physical_traits": {
+          "hair_color": "red",
+          "eye_color": "blue",
+          "age": "late thirties"
+        },
+        "status": "alive",
+        "occupation": "Ship's Linguist",
+        "relationships": [],
+        "first_appearance": "Chapter 3",
+        "last_seen_location": "Archive Station"
+      },
+      {
+        "name": "Maria Vasquez",
+        "aliases": [],
+        "physical_traits": {
+          "eye_color": "green",
+          "age": 12
+        },
+        "status": "alive",
+        "occupation": "Student (Elena's daughter)",
+        "relationships": [
+          {"target": "Elena Vasquez", "type": "daughter"}
+        ],
+        "first_appearance": "Chapter 4 (mentioned)",
+        "last_seen_location": "Earth"
+      }
+    ],
+    "locations": [
+      {
+        "name": "Horizon",
+        "type": "starship",
+        "description": "Starship with quantum drives, crew of 47",
+        "connected_to": ["Earth", "Kepler-442b"],
+        "events_here": ["Signal discovery", "Journey to Kepler-442b"]
+      },
+      {
+        "name": "Kepler-442b",
+        "type": "planet",
+        "description": "Blue-green world orbiting a dim red star",
+        "connected_to": ["Archive Station"],
+        "events_here": ["Destination of the Horizon"]
+      },
+      {
+        "name": "Archive Station",
+        "type": "alien structure",
+        "description": "3 kilometer artificial structure, built by the Architects",
+        "connected_to": ["Kepler-442b orbit"],
+        "events_here": ["Warning message discovered", "Away team exploration"]
+      },
+      {
+        "name": "Earth",
+        "type": "planet",
+        "description": "Home world, where Maria lives",
+        "connected_to": [],
+        "events_here": ["Origin of the Horizon"]
+      }
+    ],
+    "objects": [
+      {
+        "name": "Photo of Maria",
+        "description": "Photo of Elena's 12-year-old daughter",
+        "owner": "Elena Vasquez",
+        "significance": "Emotional anchor for Elena",
+        "location": "Elena's quarters on Horizon"
+      },
+      {
+        "name": "Marcus's Scanner",
+        "description": "Recording device for scientific data",
+        "owner": "Marcus Chen",
+        "significance": "Used to document alien technology",
+        "location": "With Marcus"
+      }
+    ],
+    "events": [
+      {
+        "description": "Discovery of artificial signal from Kepler-442b",
+        "characters_involved": ["Elena Vasquez", "Marcus Chen", "James Okonkwo"],
+        "location": "Horizon bridge",
+        "temporal_marker": "Chapter 1",
+        "consequences": ["Course set for Kepler-442b"]
+      },
+      {
+        "description": "Detection of alien structure",
+        "characters_involved": ["Elena Vasquez", "James Okonkwo"],
+        "location": "Horizon bridge",
+        "temporal_marker": "Chapter 2, 3 weeks after departure",
+        "consequences": ["Structure responds to Horizon's presence"]
+      },
+      {
+        "description": "Sarah cracks the alien message",
+        "characters_involved": ["Sarah Webb", "Elena Vasquez", "Marcus Chen", "James Okonkwo"],
+        "location": "Conference room",
+        "temporal_marker": "Chapter 3",
+        "consequences": ["Warning about threat revealed"]
+      },
+      {
+        "description": "Away team boards the Archive Station",
+        "characters_involved": ["Elena Vasquez", "Marcus Chen", "James Okonkwo", "Sarah Webb"],
+        "location": "Archive Station",
+        "temporal_marker": "Chapter 5",
+        "consequences": ["Full history of Architects revealed", "Threat timeline discovered"]
+      }
+    ],
+    "timeline": [
+      "Signal discovered on Horizon",
+      "Course set for Kepler-442b",
+      "3 weeks of travel",
+      "Alien structure detected",
+      "Sarah translates initial message",
+      "Away team boards station",
+      "Full warning revealed"
+    ]
+  },
+  "intentional_errors": [
+    {
+      "chapter": 5,
+      "error_type": "PHYSICAL_CHANGE",
+      "description": "Elena's eye color changed from green to blue",
+      "original": "Chapter 1: 'her piercing green eyes'",
+      "contradiction": "Chapter 5: 'her blue eyes scanning for threats'"
+    }
+  ]
+}
