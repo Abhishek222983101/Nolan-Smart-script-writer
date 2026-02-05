@@ -148,6 +148,7 @@ class NolanPipeline:
                 spotter = self._get_spotter()
                 spacy_entities = spotter.extract(text)
                 result["stats"]["spacy_used"] = spotter.is_available()
+                print(f"DEBUG Spacy: Found {len(spacy_entities.get('characters', []))} characters, {len(spacy_entities.get('locations', []))} locations")
             except Exception as e:
                 print(f"Engine 1 (Spacy) error: {e}")
         
@@ -160,19 +161,25 @@ class NolanPipeline:
                 if llm.is_available():
                     llm_entities = llm.extract_entities(text, chapter_info)
                     result["stats"]["llm_used"] = True
+                    print(f"DEBUG LLM: Extracted {len(llm_entities.get('characters', []))} characters")
             except Exception as e:
                 print(f"Engine 3 (LLM) extraction error: {e}")
         
-        # Merge entities (prefer LLM, fall back to Spacy)
-        if llm_entities:
+        # Merge entities (prefer LLM, fall back to Spacy with trait extraction)
+        if llm_entities and llm_entities.get("characters"):
             result["entities"] = llm_entities
+            print("DEBUG: Using LLM entities")
         elif spacy_entities:
-            # Convert Spacy format to standard format
+            # Use enhanced extraction with trait detection
+            spotter = self._get_spotter()
+            enhanced = spotter.extract_with_traits(text)
+            
+            # Convert to standard format with extracted traits
             result["entities"] = {
-                "characters": [
+                "characters": enhanced.get("characters_with_traits", [
                     {"name": name, "physical_traits": {}, "status": "alive"}
                     for name in spacy_entities.get("characters", [])
-                ],
+                ]),
                 "locations": [
                     {"name": name, "type": "unknown"}
                     for name in spacy_entities.get("locations", [])
@@ -181,6 +188,14 @@ class NolanPipeline:
                 "events": [],
                 "timeline": []
             }
+            
+            # Log what traits were found
+            for char in result["entities"]["characters"]:
+                traits = char.get("physical_traits", {})
+                if traits:
+                    print(f"DEBUG: Found traits for {char['name']}: {traits}")
+            
+            print(f"DEBUG: Using Spacy entities with trait extraction - {len(result['entities']['characters'])} characters")
         
         # ==================== ENGINE 3: GRAPH UPDATE ====================
         # Update knowledge graph with new entities

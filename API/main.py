@@ -271,7 +271,109 @@ async def reset_pipeline():
     """Reset the pipeline (clear graph and memory)."""
     pipeline = get_pipeline()
     pipeline.reset()
-    return {"message": "Pipeline reset successfully"}
+    return {"message": "Pipeline reset successfully", "status": "Universe destroyed"}
+
+
+@app.get("/llm-status")
+async def get_llm_status():
+    """Get LLM/API key status (for debugging rate limits)."""
+    from ENGINE_3_DETECTIVE.llm_client import get_llm
+    llm = get_llm()
+    return llm.get_key_status()
+
+
+@app.post("/tension")
+async def analyze_tension(request: AnalyzeTextRequest):
+    """
+    Analyze text for narrative tension using the DistilBERT model.
+    Returns tension scores for each sentence.
+    """
+    try:
+        pipeline = get_pipeline()
+        
+        if pipeline.tension_model and pipeline.tension_model.is_available():
+            # Use real model
+            results = pipeline.tension_model.predict_sentences(request.text)
+            return {
+                "status": "real_model",
+                "model": "DistilBERT (fine-tuned)",
+                "sentences": results,
+                "average_tension": sum(r["score"] for r in results) / len(results) if results else 0.5
+            }
+        else:
+            # Fallback to mock
+            return {
+                "status": "mock",
+                "model": "Keyword-based (mock)",
+                "sentences": [],
+                "average_tension": 0.5
+            }
+    except Exception as e:
+        return {"status": "error", "message": str(e), "average_tension": 0.5}
+
+
+@app.post("/tension-chapters")
+async def analyze_chapter_tension():
+    """
+    Get tension scores for all demo chapters.
+    Used to populate the tension arc chart.
+    """
+    try:
+        import json
+        pipeline = get_pipeline()
+        
+        # Load demo story
+        if not os.path.exists(Config.DEMO_STORY_PATH):
+            return {"error": "Demo story not found", "tensions": []}
+        
+        with open(Config.DEMO_STORY_PATH, "r") as f:
+            demo_data = json.load(f)
+        
+        tensions = []
+        
+        for chapter in demo_data.get("chapters", []):
+            content = chapter.get("content", "")
+            chapter_num = chapter.get("number", 0)
+            
+            if pipeline.tension_model and pipeline.tension_model.is_available():
+                # Get sentence-level tensions
+                sentence_results = pipeline.tension_model.predict_sentences(content)
+                scores = [r["score"] for r in sentence_results]
+                avg_tension = sum(scores) / len(scores) if scores else 0.5
+            else:
+                # Mock tension based on chapter number (rising action)
+                mock_tensions = {1: 0.25, 2: 0.40, 3: 0.55, 4: 0.70, 5: 0.90}
+                avg_tension = mock_tensions.get(chapter_num, 0.5)
+            
+            tensions.append({
+                "chapter": chapter_num,
+                "title": chapter.get("title", ""),
+                "tension": round(avg_tension, 2)
+            })
+        
+        return {
+            "status": "success",
+            "model": "DistilBERT" if (pipeline.tension_model and pipeline.tension_model.is_available()) else "mock",
+            "tensions": tensions
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e), "tensions": []}
+
+
+@app.delete("/reset_graph")
+async def reset_graph():
+    """
+    Reset Universe - Clear graph and memory for clean demo transitions.
+    
+    Use this between the "live typing" demo and "load demo story" to avoid
+    mixing entities (e.g., Commander Shepard + Elena Vasquez).
+    """
+    pipeline = get_pipeline()
+    pipeline.reset()
+    return {
+        "status": "Universe destroyed",
+        "message": "Graph and memory cleared. Ready for fresh start."
+    }
 
 
 # ==================== MAIN ====================

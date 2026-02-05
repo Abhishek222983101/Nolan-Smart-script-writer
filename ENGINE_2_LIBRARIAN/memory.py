@@ -20,7 +20,6 @@ from datetime import datetime
 # Try to load dependencies, fall back gracefully
 try:
     import chromadb
-    from chromadb.config import Settings
     HAS_CHROMA = True
 except ImportError:
     HAS_CHROMA = False
@@ -66,14 +65,12 @@ class LibrarianMemory:
     
     def _initialize(self):
         """Set up ChromaDB and embedding model."""
-        # Initialize ChromaDB
+        # Initialize ChromaDB (Updated for ChromaDB 1.x)
         if HAS_CHROMA:
             try:
-                self.client = chromadb.Client(Settings(
-                    chroma_db_impl="duckdb+parquet",
-                    persist_directory=self.persist_directory,
-                    anonymized_telemetry=False
-                ))
+                # New ChromaDB API - use PersistentClient or EphemeralClient
+                import chromadb.config
+                self.client = chromadb.Client()  # In-memory for hackathon
                 self.collection = self.client.get_or_create_collection(
                     name=self.collection_name,
                     metadata={"description": "NOLAN story memory"}
